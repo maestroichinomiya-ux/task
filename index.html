@@ -154,10 +154,32 @@
   .routine-section .section-title { font-size: 13px; font-weight: 500; color: var(--text-secondary); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
   .routine-badge { font-size: 10px; padding: 2px 7px; border-radius: 99px; background: #E6F1FB; color: #378ADD; border: 1px solid #B8D9F8; font-weight: 500; }
 
+  .cal-nav { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .cal-nav .cal-title { font-size: 16px; font-weight: 500; min-width: 140px; text-align: center; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background: var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  .cal-dow { background: var(--bg-tertiary); padding: 6px 4px; text-align: center; font-size: 11px; font-weight: 500; color: var(--text-secondary); }
+  .cal-dow.sun { color: #A32D2D; }
+  .cal-dow.sat { color: #378ADD; }
+  .cal-cell { background: var(--bg-primary); min-height: 90px; padding: 4px; display: flex; flex-direction: column; cursor: pointer; transition: background 0.1s; }
+  .cal-cell:hover { background: var(--bg-secondary); }
+  .cal-cell.other-month { background: var(--bg-secondary); opacity: 0.5; }
+  .cal-cell.today { box-shadow: inset 0 0 0 2px #378ADD; }
+  .cal-day { font-size: 12px; font-weight: 500; padding: 2px 4px; margin-bottom: 2px; }
+  .cal-cell.sun .cal-day { color: #A32D2D; }
+  .cal-cell.sat .cal-day { color: #378ADD; }
+  .cal-task { font-size: 10px; padding: 2px 5px; margin-bottom: 2px; border-radius: 3px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.5; }
+  .cal-task.high { background: #FCEBEB; color: #A32D2D; }
+  .cal-task.medium { background: #FAEEDA; color: #854F0B; }
+  .cal-task.low { background: #E1F5EE; color: #0F6E56; }
+  .cal-task.done { background: var(--bg-tertiary); color: var(--text-tertiary); text-decoration: line-through; }
+  .cal-more { font-size: 10px; color: var(--text-tertiary); padding: 1px 5px; }
+
   @media (max-width: 768px) {
     .kanban { grid-template-columns: 1fr; }
     .stats { grid-template-columns: repeat(2, 1fr); }
     .form-row { grid-template-columns: 1fr; }
+    .cal-cell { min-height: 60px; }
+    .cal-task { font-size: 9px; padding: 1px 3px; }
   }
 </style>
 </head>
@@ -218,7 +240,8 @@ function isDoneHidden(task) {
   return (Date.now() - task.completedAt) > DONE_HIDE_DAYS * 24*60*60*1000;
 }
 
-let state = {tasks:[],members:DEFAULT_MEMBERS,routines:[],view:'kanban',filterMember:'',search:'',sortBy:'status',showDone:true,modal:null,syncing:false,lastSync:null,loading:true,screen:'loading'};
+const _now = new Date();
+let state = {tasks:[],members:DEFAULT_MEMBERS,routines:[],view:'kanban',filterMember:'',search:'',sortBy:'status',showDone:true,calYear:_now.getFullYear(),calMonth:_now.getMonth(),modal:null,syncing:false,lastSync:null,loading:true,screen:'loading'};
 function setState(patch) { Object.assign(state,patch); render(); }
 
 // Routine auto-generation: supports monthly and weekly
@@ -415,6 +438,92 @@ function renderList(tasks){
   container.appendChild(items);return container;
 }
 
+function renderCalendar(tasks){
+  const container=h('div');
+  const y=state.calYear, m=state.calMonth;
+
+  // Nav
+  const nav=h('div',{className:'cal-nav'});
+  nav.appendChild(h('button',{style:{padding:'4px 10px'},onClick:()=>{
+    let ny=y, nm=m-1; if(nm<0){nm=11;ny--;} setState({calYear:ny,calMonth:nm});
+  }},'<'));
+  nav.appendChild(h('div',{className:'cal-title'},`${y}年${m+1}月`));
+  nav.appendChild(h('button',{style:{padding:'4px 10px'},onClick:()=>{
+    let ny=y, nm=m+1; if(nm>11){nm=0;ny++;} setState({calYear:ny,calMonth:nm});
+  }},'>'));
+  nav.appendChild(h('button',{style:{fontSize:'11px',padding:'4px 10px',marginLeft:'8px'},onClick:()=>{
+    const now=new Date(); setState({calYear:now.getFullYear(),calMonth:now.getMonth()});
+  }},'今月'));
+  container.appendChild(nav);
+
+  // Grid
+  const grid=h('div',{className:'cal-grid'});
+
+  // DOW header
+  ['日','月','火','水','木','金','土'].forEach((d,i)=>{
+    let cls='cal-dow';
+    if(i===0)cls+=' sun'; if(i===6)cls+=' sat';
+    grid.appendChild(h('div',{className:cls},d));
+  });
+
+  // Build calendar days
+  const firstDay=new Date(y,m,1).getDay();
+  const lastDate=getLastDayOfMonth(y,m);
+  const prevLastDate=getLastDayOfMonth(y,m-1<0?11:m-1);
+  const today=new Date();
+  const todayStr=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+  const totalCells=Math.ceil((firstDay+lastDate)/7)*7;
+
+  for(let i=0;i<totalCells;i++){
+    let day,isOther=false,cellY=y,cellM=m;
+    if(i<firstDay){
+      // Previous month
+      day=prevLastDate-firstDay+1+i;
+      isOther=true;
+      cellM=m-1; if(cellM<0){cellM=11;cellY--;}
+    } else if(i-firstDay>=lastDate){
+      // Next month
+      day=i-firstDay-lastDate+1;
+      isOther=true;
+      cellM=m+1; if(cellM>11){cellM=0;cellY++;}
+    } else {
+      day=i-firstDay+1;
+    }
+
+    const dateStr=`${cellY}-${String(cellM+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    const dow=i%7;
+    let cls='cal-cell';
+    if(isOther)cls+=' other-month';
+    if(dateStr===todayStr)cls+=' today';
+    if(dow===0)cls+=' sun';
+    if(dow===6)cls+=' sat';
+
+    const cell=h('div',{className:cls,onClick:()=>{
+      // Click to add new task with this date as deadline
+      setState({modal:{mode:'new',prefillDeadline:dateStr}});
+    }});
+
+    cell.appendChild(h('div',{className:'cal-day'},String(day)));
+
+    // Tasks for this day (by deadline)
+    const dayTasks=tasks.filter(t=>t.deadline===dateStr).sort((a,b)=>({high:0,medium:1,low:2})[a.priority]-({high:0,medium:1,low:2})[b.priority]);
+    const maxShow=3;
+    dayTasks.slice(0,maxShow).forEach(t=>{
+      const tcls = t.status==='done' ? 'cal-task done' : `cal-task ${t.priority||'medium'}`;
+      const taskEl=h('div',{className:tcls,onClick:(e)=>{e.stopPropagation();setState({modal:{mode:'edit',task:t}});}},t.title);
+      cell.appendChild(taskEl);
+    });
+    if(dayTasks.length>maxShow){
+      cell.appendChild(h('div',{className:'cal-more'},`+${dayTasks.length-maxShow}件`));
+    }
+
+    grid.appendChild(cell);
+  }
+
+  container.appendChild(grid);
+  return container;
+}
+
 function renderModal(){
   if(!state.modal)return null;
   if(state.modal.mode==='members')return renderMemberModal();
@@ -422,7 +531,8 @@ function renderModal(){
   if(state.modal.mode==='routine-edit')return renderRoutineEditModal();
 
   const isEdit=state.modal.mode==='edit';
-  const task=isEdit?state.modal.task:{title:'',desc:'',status:'todo',priority:'medium',assignees:[],deadline:''};
+  const prefillDeadline = state.modal.prefillDeadline || '';
+  const task=isEdit?state.modal.task:{title:'',desc:'',status:'todo',priority:'medium',assignees:[],deadline:prefillDeadline};
   const currentAssignees = getAssignees(task);
   const overlay=h('div',{className:'modal-overlay',onClick:()=>setState({modal:null})});
   const modal=h('div',{className:'modal',onClick:e=>e.stopPropagation()});
@@ -727,11 +837,15 @@ function render(){
   tb.appendChild(doneToggle);
   if(hiddenDoneCount>0){tb.appendChild(h('span',{style:{fontSize:'11px',color:'var(--text-tertiary)'}},`(${hiddenDoneCount}件 3日超で自動非表示)`));}
   const vt=h('div',{className:'view-toggle'});
-  [['kanban','ボード'],['list','リスト']].forEach(([k,l])=>vt.appendChild(h('button',{className:`view-btn ${state.view===k?'active':''}`,onClick:()=>setState({view:k})},l)));
+  [['kanban','ボード'],['list','リスト'],['calendar','カレンダー']].forEach(([k,l])=>vt.appendChild(h('button',{className:`view-btn ${state.view===k?'active':''}`,onClick:()=>setState({view:k})},l)));
   tb.appendChild(vt);container.appendChild(tb);
 
-  container.appendChild(state.view==='kanban'?renderKanban(filtered):renderList(filtered));
-  if(filtered.length===0)container.appendChild(h('div',{className:'empty-state'},'タスクが見つかりません'));
+  if(state.view==='calendar'){
+    container.appendChild(renderCalendar(filtered));
+  } else {
+    container.appendChild(state.view==='kanban'?renderKanban(filtered):renderList(filtered));
+    if(filtered.length===0)container.appendChild(h('div',{className:'empty-state'},'タスクが見つかりません'));
+  }
 
   const ms2=h('div',{className:'members-section'});
   const mt=h('div',{className:'section-title'});mt.appendChild(document.createTextNode('メンバー'));

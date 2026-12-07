@@ -29,6 +29,9 @@
       --border: rgba(255,255,255,0.1);
       --border-hover: rgba(255,255,255,0.2);
     }
+    .cal-dow.sun { background: #3a2020; }
+    .cal-dow.sat { background: #1e2a3a; }
+    .cal-cell.today { background: #1e2a3a; }
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: var(--font); background: var(--bg-secondary); color: var(--text-primary); min-height: 100vh; }
@@ -41,33 +44,33 @@
   input:focus, select:focus, textarea:focus { border-color: var(--border-hover); }
   textarea { resize: vertical; }
 
-  .app { max-width: 1400px; margin: 0 auto; padding: 24px 20px; }
-  .header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-  .header h1 { font-size: 22px; font-weight: 500; letter-spacing: -0.5px; }
-  .header-sub { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+  .app { max-width: 1400px; margin: 0 auto; padding: 28px 24px; }
+  .header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+  .header h1 { font-size: 24px; font-weight: 500; letter-spacing: -0.5px; }
+  .header-sub { display: flex; align-items: center; gap: 10px; margin-top: 5px; }
   .header-sub p { font-size: 13px; color: var(--text-tertiary); }
-  .sync-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; transition: background 0.3s; }
+  .sync-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; transition: background 0.3s; }
   .sync-info { font-size: 11px; color: var(--text-tertiary); display: flex; align-items: center; gap: 5px; }
 
-  .stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 20px; }
-  .stat-card { border-radius: var(--radius); padding: 14px 16px; }
-  .stat-card .label { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; }
-  .stat-card .value { font-size: 24px; font-weight: 500; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-bottom: 24px; }
+  .stat-card { border-radius: var(--radius-lg); padding: 16px 18px; border: 0.5px solid var(--border); }
+  .stat-card .label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; letter-spacing: 0.3px; }
+  .stat-card .value { font-size: 26px; font-weight: 500; }
 
-  .toolbar { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
-  .toolbar input { width: 180px; font-size: 13px; }
-  .toolbar select { font-size: 13px; min-width: 120px; }
-  .view-toggle { margin-left: auto; display: flex; gap: 4px; }
-  .view-btn { font-size: 12px; padding: 5px 14px; }
-  .view-btn.active { background: var(--text-primary); color: var(--bg-primary); border-color: var(--text-primary); }
+  .toolbar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; padding: 12px 16px; background: var(--bg-primary); border-radius: var(--radius-lg); border: 0.5px solid var(--border); }
+  .toolbar input { width: 200px; font-size: 13px; }
+  .toolbar select { font-size: 13px; min-width: 130px; }
+  .view-toggle { margin-left: auto; display: flex; gap: 2px; background: var(--bg-secondary); border-radius: var(--radius); padding: 2px; }
+  .view-btn { font-size: 12px; padding: 6px 16px; border: none; border-radius: 6px; }
+  .view-btn.active { background: var(--text-primary); color: var(--bg-primary); border: none; }
 
-  .kanban { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; min-height: 400px; }
-  .column { background: var(--bg-secondary); border-radius: var(--radius-lg); padding: 10px; display: flex; flex-direction: column; min-width: 0; transition: background 0.2s; }
-  .column.drag-over { background: #E6F1FB; }
-  .col-header { display: flex; align-items: center; gap: 8px; padding: 4px 4px 10px; margin-bottom: 10px; }
-  .col-header .icon { font-size: 14px; opacity: 0.7; }
-  .col-header .name { font-size: 13px; font-weight: 500; }
-  .col-header .count { font-size: 11px; color: var(--text-tertiary); margin-left: auto; background: var(--bg-primary); border-radius: 99px; padding: 1px 8px; }
+  .kanban { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; min-height: 400px; }
+  .column { background: var(--bg-secondary); border-radius: var(--radius-lg); padding: 12px; display: flex; flex-direction: column; min-width: 0; transition: background 0.2s; border: 0.5px solid var(--border); }
+  .column.drag-over { background: #E6F1FB; border-color: #85B7EB; }
+  .col-header { display: flex; align-items: center; gap: 8px; padding: 6px 6px 12px; margin-bottom: 10px; }
+  .col-header .icon { font-size: 15px; opacity: 0.7; }
+  .col-header .name { font-size: 14px; font-weight: 500; }
+  .col-header .count { font-size: 11px; color: var(--text-tertiary); margin-left: auto; background: var(--bg-primary); border-radius: 99px; padding: 2px 10px; border: 0.5px solid var(--border); }
   .col-tasks { display: flex; flex-direction: column; gap: 8px; flex: 1; }
 
   .task-card { background: var(--bg-primary); border-radius: var(--radius); border: 0.5px solid var(--border); padding: 14px 16px; cursor: grab; transition: border-color 0.15s, box-shadow 0.15s; }
@@ -90,30 +93,32 @@
   .deadline.overdue { color: #A32D2D; font-weight: 500; }
   .overdue-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #E24B4A; }
 
-  .list-sort { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-  .sort-btn { font-size: 12px; padding: 4px 12px; }
+  .list-sort { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+  .sort-btn { font-size: 12px; padding: 5px 14px; }
   .sort-btn.active { background: var(--text-primary); color: var(--bg-primary); border-color: var(--text-primary); }
-  .list-items { display: flex; flex-direction: column; gap: 4px; }
+  .list-items { display: flex; flex-direction: column; gap: 6px; }
   .list-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--bg-primary); border-radius: var(--radius); border: 0.5px solid var(--border); cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; }
   .list-row:hover { border-color: var(--border-hover); box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
   .list-row.overdue-row { border-left: 3px solid #E24B4A; }
   .list-row .status-icon { font-size: 13px; opacity: 0.6; width: 18px; text-align: center; flex-shrink: 0; }
   .list-row .title { font-size: 14px; font-weight: 500; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-  .members-section { margin-top: 24px; padding: 14px 16px; background: var(--bg-secondary); border-radius: var(--radius); }
-  .members-section .section-title { font-size: 13px; font-weight: 500; color: var(--text-secondary); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-  .members-grid { display: flex; gap: 16px; flex-wrap: wrap; }
-  .member-item { display: flex; align-items: center; gap: 8px; cursor: pointer; transition: opacity 0.15s; }
-  .member-item.faded { opacity: 0.4; }
+  .bottom-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+  .members-section { padding: 16px 18px; background: var(--bg-primary); border-radius: var(--radius-lg); border: 0.5px solid var(--border); }
+  .members-section .section-title { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+  .members-grid { display: flex; gap: 14px; flex-wrap: wrap; }
+  .member-item { display: flex; align-items: center; gap: 8px; cursor: pointer; transition: opacity 0.15s; padding: 6px 10px; border-radius: var(--radius); }
+  .member-item:hover { background: var(--bg-secondary); }
+  .member-item.faded { opacity: 0.35; }
   .member-name { font-size: 13px; font-weight: 500; }
   .member-count { font-size: 11px; color: var(--text-tertiary); }
 
-  .info-bar { margin-top: 16px; padding: 10px 14px; background: var(--bg-secondary); border-radius: var(--radius); font-size: 12px; color: var(--text-tertiary); line-height: 1.6; }
+  .info-bar { margin-top: 20px; padding: 10px 16px; background: var(--bg-primary); border-radius: var(--radius); font-size: 11px; color: var(--text-tertiary); line-height: 1.6; border: 0.5px solid var(--border); }
   .empty-state { text-align: center; padding: 3rem 1rem; color: var(--text-tertiary); font-size: 14px; }
 
-  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 16px; }
-  .modal { background: var(--bg-primary); border-radius: var(--radius-lg); border: 0.5px solid var(--border); width: 100%; max-width: 540px; max-height: 90vh; overflow: auto; padding: 1.75rem; }
-  .modal h2 { font-size: 18px; font-weight: 500; margin-bottom: 1.25rem; }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 16px; backdrop-filter: blur(2px); }
+  .modal { background: var(--bg-primary); border-radius: var(--radius-lg); border: 0.5px solid var(--border); width: 100%; max-width: 560px; max-height: 90vh; overflow: auto; padding: 2rem; box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
+  .modal h2 { font-size: 19px; font-weight: 500; margin-bottom: 1.5rem; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
   .form-group { margin-bottom: 14px; }
   .form-group label { font-size: 13px; color: var(--text-secondary); display: block; margin-bottom: 4px; }
   .form-group input, .form-group select, .form-group textarea { width: 100%; }
@@ -152,32 +157,34 @@
   .routine-item .routine-title { font-size: 14px; font-weight: 500; }
   .routine-item .routine-meta { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
   .routine-item .routine-actions { display: flex; gap: 4px; flex-shrink: 0; }
-  .routine-section { margin-top: 16px; padding: 14px 16px; background: var(--bg-secondary); border-radius: var(--radius); }
-  .routine-section .section-title { font-size: 13px; font-weight: 500; color: var(--text-secondary); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .routine-section { padding: 16px 18px; background: var(--bg-primary); border-radius: var(--radius-lg); border: 0.5px solid var(--border); }
+  .routine-section .section-title { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
   .routine-badge { font-size: 10px; padding: 2px 7px; border-radius: 99px; background: #E6F1FB; color: #378ADD; border: 1px solid #B8D9F8; font-weight: 500; }
 
-  .cal-nav { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
-  .cal-nav .cal-title { font-size: 18px; font-weight: 500; min-width: 160px; text-align: center; letter-spacing: -0.3px; }
-  .cal-nav button { padding: 6px 14px; }
-  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background: var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  .cal-nav { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+  .cal-nav .cal-title { font-size: 20px; font-weight: 500; min-width: 170px; text-align: center; letter-spacing: -0.3px; }
+  .cal-nav button { padding: 7px 16px; font-size: 14px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background: var(--border); border-radius: var(--radius-lg); overflow: hidden; border: 0.5px solid var(--border); }
   .cal-dow { background: var(--bg-tertiary); padding: 10px 4px; text-align: center; font-size: 13px; font-weight: 500; color: var(--text-secondary); }
-  .cal-dow.sun { color: #A32D2D; }
-  .cal-dow.sat { color: #378ADD; }
+  .cal-dow.sun { color: #A32D2D; background: #fdf5f5; }
+  .cal-dow.sat { color: #185FA5; background: #f0f6fc; }
   .cal-cell { background: var(--bg-primary); height: 140px; padding: 6px; display: flex; flex-direction: column; cursor: pointer; transition: background 0.1s; overflow: hidden; }
   .cal-cell:hover { background: var(--bg-secondary); }
-  .cal-cell.other-month { background: var(--bg-secondary); opacity: 0.4; }
-  .cal-cell.today { box-shadow: inset 0 0 0 2px #378ADD; }
-  .cal-day { font-size: 14px; font-weight: 500; padding: 2px 4px; margin-bottom: 4px; flex-shrink: 0; }
+  .cal-cell.other-month { background: var(--bg-secondary); opacity: 0.35; }
+  .cal-cell.today { box-shadow: inset 0 0 0 2px #378ADD; background: #f8fbff; }
+  .cal-cell.today .cal-day { color: #378ADD; }
+  .cal-day { font-size: 15px; font-weight: 500; padding: 2px 4px; margin-bottom: 4px; flex-shrink: 0; }
   .cal-cell.sun .cal-day { color: #A32D2D; }
-  .cal-cell.sat .cal-day { color: #378ADD; }
+  .cal-cell.sat .cal-day { color: #185FA5; }
   .cal-tasks-wrap { flex: 1; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
   .cal-tasks-wrap::-webkit-scrollbar { width: 3px; }
   .cal-tasks-wrap::-webkit-scrollbar-thumb { background: var(--border-hover); border-radius: 2px; }
-  .cal-task { font-size: 12px; padding: 3px 6px; margin-bottom: 3px; border-radius: 4px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.6; }
+  .cal-task { font-size: 12px; padding: 4px 7px; margin-bottom: 3px; border-radius: 5px; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.5; font-weight: 500; transition: opacity 0.1s; }
+  .cal-task:hover { opacity: 0.8; }
   .cal-task.high { background: #FCEBEB; color: #A32D2D; }
   .cal-task.medium { background: #FAEEDA; color: #854F0B; }
   .cal-task.low { background: #E1F5EE; color: #0F6E56; }
-  .cal-task.done { background: var(--bg-tertiary); color: var(--text-tertiary); text-decoration: line-through; }
+  .cal-task.done { background: var(--bg-tertiary); color: var(--text-tertiary); text-decoration: line-through; font-weight: 400; }
 
   @media (max-width: 768px) {
     .kanban { grid-template-columns: 1fr; }
@@ -186,6 +193,8 @@
     .cal-cell { height: 90px; }
     .cal-task { font-size: 10px; padding: 2px 4px; }
     .app { padding: 16px 12px; }
+    .bottom-panels { grid-template-columns: 1fr; }
+    .toolbar { padding: 10px 12px; }
   }
 </style>
 </head>
@@ -247,7 +256,7 @@ function isDoneHidden(task) {
 }
 
 const _now = new Date();
-let state = {tasks:[],members:DEFAULT_MEMBERS,routines:[],view:'kanban',filterMember:'',search:'',sortBy:'status',showDone:true,calYear:_now.getFullYear(),calMonth:_now.getMonth(),modal:null,syncing:false,lastSync:null,loading:true,screen:'loading'};
+let state = {tasks:[],members:DEFAULT_MEMBERS,routines:[],view:'calendar',filterMember:'',search:'',sortBy:'status',showDone:true,calYear:_now.getFullYear(),calMonth:_now.getMonth(),modal:null,syncing:false,lastSync:null,loading:true,screen:'loading'};
 function setState(patch) { Object.assign(state,patch); render(); }
 
 // Routine auto-generation: supports monthly and weekly
@@ -855,40 +864,44 @@ function render(){
     if(filtered.length===0)container.appendChild(h('div',{className:'empty-state'},'タスクが見つかりません'));
   }
 
+  // Bottom panels: members + routines side by side
+  const bp=h('div',{className:'bottom-panels'});
+
   const ms2=h('div',{className:'members-section'});
   const mt=h('div',{className:'section-title'});mt.appendChild(document.createTextNode('メンバー'));
   const mtBtns=h('div',{style:{display:'flex',gap:'6px'}});
-  mtBtns.appendChild(h('button',{style:{fontSize:'11px',padding:'3px 10px'},onClick:()=>setState({modal:{mode:'members'}})},'編集'));
-  mtBtns.appendChild(h('button',{style:{fontSize:'11px',padding:'3px 10px'},onClick:()=>saveTasks(sampleTasks(state.members))},'タスクリセット'));
+  mtBtns.appendChild(h('button',{style:{fontSize:'11px',padding:'4px 12px'},onClick:()=>setState({modal:{mode:'members'}})},'編集'));
+  mtBtns.appendChild(h('button',{style:{fontSize:'11px',padding:'4px 12px'},onClick:()=>saveTasks(sampleTasks(state.members))},'タスクリセット'));
   mt.appendChild(mtBtns);ms2.appendChild(mt);
   const mg=h('div',{className:'members-grid'});
   state.members.forEach(m=>{
     const c=state.tasks.filter(t=>taskHasAssignee(t,m.id)&&t.status!=='done').length;
     mg.appendChild(h('div',{className:`member-item ${state.filterMember&&state.filterMember!==m.id?'faded':''}`,onClick:()=>setState({filterMember:state.filterMember===m.id?'':m.id})},
-      avatarEl(m,28),h('div',null,h('div',{className:'member-name'},m.name),h('div',{className:'member-count'},`${c}件 進行中`))));
+      avatarEl(m,30),h('div',null,h('div',{className:'member-name'},m.name),h('div',{className:'member-count'},`${c}件 進行中`))));
   });
-  ms2.appendChild(mg);container.appendChild(ms2);
+  ms2.appendChild(mg);bp.appendChild(ms2);
 
   // Routine section
   const rs=h('div',{className:'routine-section'});
   const rt=h('div',{className:'section-title'});
   rt.appendChild(document.createTextNode('ルーティンタスク'));
-  rt.appendChild(h('button',{style:{fontSize:'11px',padding:'3px 10px'},onClick:()=>setState({modal:{mode:'routines'}})},'管理'));
+  rt.appendChild(h('button',{style:{fontSize:'11px',padding:'4px 12px'},onClick:()=>setState({modal:{mode:'routines'}})},'管理'));
   rs.appendChild(rt);
   if(state.routines.length===0){
-    rs.appendChild(h('div',{style:{fontSize:'12px',color:'var(--text-tertiary)'}},'ルーティンタスクを登録すると、毎月・毎週自動でタスクが作成されます。'));
+    rs.appendChild(h('div',{style:{fontSize:'12px',color:'var(--text-tertiary)',lineHeight:'1.8'}},'ルーティンタスクを登録すると、毎月・毎週自動でタスクが作成されます。'));
   } else {
     state.routines.forEach(r=>{
       const assigneeNames = (r.assignees||[]).map(id=>state.members.find(m=>m.id===id)?.name||'?').join(', ');
       const schedule = formatRoutineSchedule(r);
-      rs.appendChild(h('div',{style:{fontSize:'13px',color:'var(--text-secondary)',marginBottom:'4px',display:'flex',alignItems:'center',gap:'6px'}},
+      rs.appendChild(h('div',{style:{fontSize:'13px',color:'var(--text-secondary)',marginBottom:'6px',display:'flex',alignItems:'center',gap:'8px'}},
         h('span',{className:'routine-badge'},schedule),
-        h('span',null,r.title),
+        h('span',{style:{fontWeight:'500'}},r.title),
         assigneeNames?h('span',{style:{fontSize:'11px',color:'var(--text-tertiary)'}},' — '+assigneeNames):null
       ));
     });
   }
-  container.appendChild(rs);
+  bp.appendChild(rs);
+  container.appendChild(bp);
 
   container.appendChild(h('div',{className:'info-bar'},'リアルタイム共有モード: Firebaseでチームメンバーと自動同期中です。タスクやメンバー名の変更は即座に全員に反映されます。'));
   app.appendChild(container);
